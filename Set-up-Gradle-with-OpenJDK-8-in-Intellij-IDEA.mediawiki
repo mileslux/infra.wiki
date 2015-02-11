@@ -1,0 +1,14 @@
+Gradle 2.1 (which gets downloaded by Intellij IDEA 14) does not parse right 'java -version'. This has been solved in future version of Gradle.
+
+
+Fixing it:
+<ol>
+<li>Download Gradle, place it in ~/.gradle/wrapper/dists/. For ex, I have ~/.gradle/wrapper/dists/gradle-2.3-rc-3/bin/gradle script. </li>
+<li>Edit ~/.bashrc: 
+<source lang="bash">
+export JAVA_HOME=/usr/lib/jvm/java
+export GRADLE_HOME=~/.gradle/wrapper/dists/gradle-2.3-rc-3/
+export PATH=$PATH:$GRADLE_HOME/bin
+</source></li>
+<li>Set in IDEA 'File/Settings/Build, Execution, Deployment/Build Tools/Gradle/Use local distribution', this caused IDEA to deduce Gradle version to GRADLE_HOME</li>
+</ol>
