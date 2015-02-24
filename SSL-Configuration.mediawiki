@@ -42,6 +42,7 @@
 == Ссылки ==
 * [https://www.sslshopper.com/article-most-common-java-keytool-keystore-commands.html]
 * [https://wiki.eclipse.org/Jetty/Howto/Configure_SSL]
-* [http://clearthehaze.com/2014/09/dropwizard-ssl/]
+* [https://dropwizard.github.io/dropwizard/manual/configuration.html]
 * [https://raw.githubusercontent.com/dropwizard/dropwizard/master/dropwizard-example/example.yml]
+* [http://clearthehaze.com/2014/09/dropwizard-ssl/]
 * [http://knowledgebase.progress.com/articles/Article/000029552]
