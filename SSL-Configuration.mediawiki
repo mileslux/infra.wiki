@@ -6,7 +6,7 @@
 : <code>keytool -keystore keystore -genkey -alias myprojectname -keyalg RSA</code>
 : Перед созданием сертификата keytool сначала создаст хранилище сертификатов keystore, в которое поместит новый сертификат.
 : '''У keystore и у сертификата при создании должны быть указаны одинаковые пароли.'''
-: В противном случае java будет кидать <code>java.security.UnrecoverableKeyException: Cannot recover key</code>
+: В противном случае java при старте dropwizard-проекта будет кидать <code>java.security.UnrecoverableKeyException: Cannot recover key</code>
 </li>
 
 <li>
@@ -21,7 +21,7 @@
 </li>
 
 <li>
-Теперь, в конфигурационном yml файле проекта указывается: 
+Теперь, в конфигурационном yml файле dropwizard-проекта указывается: 
 
 <source lang="text">
  applicationConnectors:
