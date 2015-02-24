@@ -1,0 +1,18 @@
+<ul>
+<li>
+Структура проекта:
+: <code>auth</code> то, что касается аутентификации
+: <code>core</code> сущности
+: <code>db</code> различные DAO - интерфейсы для работы с базами данных для разных сущностей
+: <code>health</code> метрики
+: <code>resources</code> контроллеры - то, что будет обрабатывать http запросы
+</li>
+
+<li>
+fluentinterface
+: Только beans могут быть сериализованы в json. Но у beans отсутствуют конструкторы с параметрами. Если добавить конструктор с параметрами, то будут сыпаться исключения при сериализации. Поэтому задание параметров beans, например, для тестов делается через сеттеры, что крайне неудобно. Есть проект fluentinterface, который через пару добавлений в bean позволяет создавать его вот так:
+: <code>User user = User.create().withLogin("login").withPassword("password").build();</code>
+: <code>compile 'com.github.davidmarquis:fluent-interface-proxy:1.3.0'</code> для gradle
+: [https://github.com/davidmarquis/fluent-interface-proxy] 
+</li>
+</ul>
