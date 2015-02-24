@@ -1,0 +1,47 @@
+Создавать и подписывать сертификаты можно через две утилиты: keytool и openssl. Я использовал первую.
+
+<ol>
+<li>
+Сначала создаем сертификат для проекта myprojectname.
+: <code>keytool -keystore keystore -genkey -alias myprojectname -keyalg RSA</code>
+: Перед созданием сертификата keytool сначала создаст хранилище сертификатов keystore, в которое поместит новый сертификат.
+: '''У keystore и у сертификата при создании должны быть указаны одинаковые пароли.'''
+: В противном случае java будет кидать <code>java.security.UnrecoverableKeyException: Cannot recover key</code>
+</li>
+
+<li>
+Новый сертификат экспортируется в файл myprojectname.crt
+: <code>keytool -keystore keystore -export -alias myprojectname -file myprojectname.crt</code>
+</li>
+
+<li>
+Затем myprojectname.crt добавляется в хранилище доверенных сертификатов cacerts. Можно либо добавить в java-овское хранилище, как делают во многих примерах, (оно у меня лежит тут <code>/lib/jvm/java-1.8.0/jre/lib/security</code>), либо создать новое. Новое создается этой же командой.
+
+: <code>keytool -keystore cacerts -import -alias myprojectname -file myprojectname.crt -trustcacerts</code>
+</li>
+
+<li>
+Теперь, в конфигурационном yml файле проекта указывается: 
+
+<source lang="text">
+ applicationConnectors:
+     - type: https
+       port: 8443
+       keyStorePath: $KEYSTORE_FOLDER/keystore
+       keyStorePassword: changeit
+       trustStorePath: $CACERTS_FOLDER/cacerts
+       trustStorePassword: changeit
+       certAlias: myprojectname
+</source>
+
+: '''У меня не получилось заставить конфигурацию интерпретировать относительные пути. Указывай абсолютные пути.'''
+: Флаг <code>validateCerts: false</code> отключает проверку подписи сертификатов.
+</li>
+</ol>
+
+== Ссылки ==
+* [https://www.sslshopper.com/article-most-common-java-keytool-keystore-commands.html]
+* [https://wiki.eclipse.org/Jetty/Howto/Configure_SSL]
+* [http://clearthehaze.com/2014/09/dropwizard-ssl/]
+* [https://raw.githubusercontent.com/dropwizard/dropwizard/master/dropwizard-example/example.yml]
+* [http://knowledgebase.progress.com/articles/Article/000029552]
