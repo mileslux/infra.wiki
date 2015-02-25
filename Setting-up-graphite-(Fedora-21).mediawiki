@@ -1,0 +1,60 @@
+
+<ol>
+<li>
+Download pip for python 2.7.
+</li>
+<li>
+"sudo pip install graphite carbon whisper". Somewhy pip did not install django, django-tagging, some other packages, so pip install them as well. As a result, graphite should be installed in /opt/graphite.
+</li>
+<li>
+apache2: copy /opt/graphite/examples/example-graphite-vhost.conf as /etc/httpd/conf.d/graphite.conf. 
+</li>
+<li>
+Set up DJANGO_ROOT:
+<source lang="bash">
+        # XXX In order for the django admin site media to work you
+        # must change @DJANGO_ROOT@ to be the path to your django
+        # installation, which is probably something like:
+        # /usr/lib/python2.6/site-packages/django
+        Alias /media/ "/usr/lib/python2.7/site-packages/django/contrib/admin/media/"
+        <Location "/media/">
+                SetHandler None
+        </Location>
+</source>
+</li>
+<li>
+Change in /etc/httpd/conf.d/graphite.conf from
+<source lang="bash">
+        <Directory /opt/graphite/conf/>
+                Order deny,allow
+                Allow from all
+        </Directory>
+</source>
+to
+<source lang="bash">
+        <Directory /opt/graphite/conf/>
+                Require all granted
+        </Directory>
+</source>
+</li>
+<li>
+Add to /etc/httpd/conf.d/graphite.conf the following:
+<source lang="bash">
+        <Directory /opt/graphite/webapp>
+                Require all granted
+        </Directory>
+</source>
+</li>
+<li>
+Set up SELinux as it WILL prevent httpd from starting, resulting in "(13)Permission denied" error for /opt/graphite/storage/log/webapp/*.log files (one can verify this in /var/log/audit/audit.log, looking for write denials). So, run audit2allow --all, this should be enabled
+<source lang="bash">
+#============= httpd_t ==============
+
+#!!!! This avc is allowed in the current policy
+allow httpd_t httpd_sys_content_t:dir write;
+allow httpd_t usr_t:file append;
+</source>
+In my situation there was a different message about avc and a hint how to enable it. 
+
+</li>
+</ol>
