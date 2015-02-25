@@ -4,7 +4,7 @@ In addition to guide http://graphite.wikidot.com/installation
 Download pip for python 2.7.
 </li>
 <li>
-"sudo pip install graphite carbon whisper". Somewhy pip did not install django, django-tagging, some other packages, so pip install them as well. As a result, graphite should be installed in /opt/graphite.
+"sudo pip install graphite-web carbon whisper". Somewhy pip did not install django, django-tagging, some other packages, so pip install them as well. As a result, graphite should be installed in /opt/graphite.
 </li>
 <li>
 apache2: copy /opt/graphite/examples/example-graphite-vhost.conf as /etc/httpd/conf.d/graphite.conf. 
