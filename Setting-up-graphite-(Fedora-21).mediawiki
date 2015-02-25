@@ -1,4 +1,4 @@
-
+In addition to guide http://graphite.wikidot.com/installation
 <ol>
 <li>
 Download pip for python 2.7.
@@ -10,7 +10,7 @@ Download pip for python 2.7.
 apache2: copy /opt/graphite/examples/example-graphite-vhost.conf as /etc/httpd/conf.d/graphite.conf. 
 </li>
 <li>
-Set up DJANGO_ROOT:
+Set up DJANGO_ROOT in /etc/httpd/conf.d/graphite.conf:
 <source lang="bash">
         # XXX In order for the django admin site media to work you
         # must change @DJANGO_ROOT@ to be the path to your django
@@ -46,7 +46,12 @@ Add to /etc/httpd/conf.d/graphite.conf the following:
 </source>
 </li>
 <li>
-Set up SELinux as it WILL prevent httpd from starting, resulting in "(13)Permission denied" error for /opt/graphite/storage/log/webapp/*.log files (one can verify this in /var/log/audit/audit.log, looking for write denials). So, run audit2allow --all, this should be enabled
+Set up SELinux as it WILL prevent httpd from starting, resulting in "(13)Permission denied" error (in /etc/httpd/logs/error_log file) about /opt/graphite/storage/log/webapp/*.log files. One can verify this in /var/log/audit/audit.log, looking for write denials, seek for something like
+<source lang="text">
+type=AVC msg=audit(1424748730.723:2070): avc:  denied  { append } for  pid=27761 comm="httpd" name="error.log" dev="dm-1" ino=263034 scontext=system_u:system_r:httpd_t:s0 tcontext=unconfined_u:object_r:usr_t:s0 tclass=file permissive=0
+</source>
+
+So, run audit2allow --all, the following httpd_sys_content_t should be allowed
 <source lang="bash">
 #============= httpd_t ==============
 
@@ -54,7 +59,17 @@ Set up SELinux as it WILL prevent httpd from starting, resulting in "(13)Permiss
 allow httpd_t httpd_sys_content_t:dir write;
 allow httpd_t usr_t:file append;
 </source>
-In my situation there was a different message about avc and a hint how to enable it. 
+In my situation there was a different #!!!!-comment about httpd_sys_content_t and a hint how to enable it. 
+
+then, set SELinux security context type
+<source lang="bash">
+chcon -R -t httpd_sys_content_t /opt/graphite/storage/
+</source>
+
+and access rights (fewer directories may be picked, I guess)
+<source lang="bash">
+chown -R apache:apache /opt/graphite/storage
+</source>
 
 </li>
 </ol>
