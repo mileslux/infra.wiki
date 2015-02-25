@@ -9,10 +9,28 @@
 </li>
 
 <li>
+У классов контроллеров всегда должен быть атрибут @Path.
+</li>
+
+<li>
 fluentinterface
 : Только beans могут быть сериализованы в json. Но у beans отсутствуют конструкторы с параметрами. Если добавить конструктор с параметрами, то будут сыпаться исключения при сериализации. Поэтому задание параметров beans, например, для тестов делается через сеттеры, что крайне неудобно. Есть проект fluentinterface, который через пару добавлений в bean позволяет создавать его вот так:
-: <code>User user = User.create().withLogin("login").withPassword("password").build();</code>
-: <code>compile 'com.github.davidmarquis:fluent-interface-proxy:1.3.0'</code> для gradle
+: <source lang="java">User user = User.create().withLogin("login").withPassword("password").build();</source>
+: Для gradle:
+: <source lang="java">compile 'com.github.davidmarquis:fluent-interface-proxy:1.3.0'</source>
 : [https://github.com/davidmarquis/fluent-interface-proxy] 
+</li>
+
+<li>
+Чуваки рекомендуют заводить несколько конфигурационных yml файлов. Например, один для локального запуска, один для продакшена и т.п.
+</li>
+
+<li>
+TestNG
+: TestNG first creates instances of the testClass for each test method and starts running the tests after each instance is created. 
+
+: Test case lifecycle: Class instantiation -> beforeClass -> beforeMethod -> firstTestMethod -> afterMethod -> beforeMethod -> secondTestMethod -> afterMethod -> ... -> afterClass
+
+: General suggestion: trivial initialization should be done during declaration. Anything that can possibly throw an Exception should be done in beforeClass() so you get the diagnostic stack dump if it fails.
 </li>
 </ul>
