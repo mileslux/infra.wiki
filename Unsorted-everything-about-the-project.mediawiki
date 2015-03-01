@@ -34,5 +34,7 @@ JUnit and TestNG
 : TestNG's case lifecycle: Class instantiation -> beforeClass -> beforeMethod -> firstTestMethod -> afterMethod -> beforeMethod -> secondTestMethod -> afterMethod -> ... -> afterClass
 
 : General suggestion: trivial initialization should be done during declaration. Anything that can possibly throw an Exception should be done in beforeClass() so you get the diagnostic stack dump if it fails.
+
+: By default, TestNG will run your tests in the order they are found in the XML file. Otherwise gradle test will not guarantee any order.
 </li>
 </ul>
