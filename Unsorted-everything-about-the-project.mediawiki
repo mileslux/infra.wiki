@@ -26,10 +26,12 @@ fluentinterface
 </li>
 
 <li>
-TestNG
-: TestNG first creates instances of the testClass for each test method and starts running the tests after each instance is created. 
+JUnit and TestNG
+: JUnit first creates instances of the testClass for each test method and starts running the tests after each instance is created. 
 
-: Test case lifecycle: Class instantiation -> beforeClass -> beforeMethod -> firstTestMethod -> afterMethod -> beforeMethod -> secondTestMethod -> afterMethod -> ... -> afterClass
+: TestNG doesn't instantiate a new class between each method.
+
+: TestNG's case lifecycle: Class instantiation -> beforeClass -> beforeMethod -> firstTestMethod -> afterMethod -> beforeMethod -> secondTestMethod -> afterMethod -> ... -> afterClass
 
 : General suggestion: trivial initialization should be done during declaration. Anything that can possibly throw an Exception should be done in beforeClass() so you get the diagnostic stack dump if it fails.
 </li>
