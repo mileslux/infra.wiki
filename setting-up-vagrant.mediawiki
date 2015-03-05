@@ -1,0 +1,6 @@
+* run "yum install vagrant"
+* run "vagrant plugin install vagrant-triggers"
+* run "vagrant plugin install vagrant-cachier"
+* go to folder where files should be placed
+* run "vagrant init chef/centos-7.0" - this creates a template file with configuration for centos. 
+* run "vagrant up" - this causes vagrant to download a box from a vagrant boxes repository and set it up. 
