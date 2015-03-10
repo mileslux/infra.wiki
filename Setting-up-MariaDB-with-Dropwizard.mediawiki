@@ -25,6 +25,10 @@ mysql_install_db --user=mysql --basedir=/usr/ --datadir=/var/lib/mysql/
 </li>
 
 <li>
+MariaDB's configuration file is located here: <code>/etc/my.cnf</code> 
+</li>
+
+<li>
 Start MariaDB.
 <source lang="bash">
 sudo systemctl start mysql
@@ -68,10 +72,71 @@ exit;
 </source>
 </li>
 
+<li>
+Add these dependencies to build.gradle.
+<source code="groovy">
+    compile 'io.dropwizard:dropwizard-jdbi:0.8.0-rc2'
+    compile 'io.dropwizard:dropwizard-db:0.8.0-rc2'
+    compile 'org.mariadb.jdbc:mariadb-java-client:1.1.8'
+</source>
+</li>
+
+<li>
+Add these parameters to the service configuration file.
+<source code="yaml">
+database:
+  driverClass: org.mariadb.jdbc.Driver
+  user: infra
+  password: infrapassword
+  url: jdbc:mariadb://localhost/infra
+</source>
+</li>
+
+<li>
+Add these lines of code to the configuration class.
+<source code="java">
+    @Valid
+    @NotNull
+    @JsonProperty
+    private DataSourceFactory database = new DataSourceFactory();
+
+    public DataSourceFactory getDataSourceFactory() {
+        return database;
+    }
+</source>
+
+Register the DAO class in the application class.
+<source code="java">
+    final DBIFactory factory = new DBIFactory();
+    final DBI jdbi = factory.build(environment, configuration.getDataSourceFactory(), "mariadb");
+    final UserDAO userDao = jdbi.onDemand(UserDAO.class);
+    environment.jersey().register(new UserResource(userDao));
+</source>
+</li>
+
+<li>
+DAO class can look something like this.
+<source code="java">
+public interface UserDAO {
+    @SqlUpdate("INSERT INTO users (username, password) values (:username, :password)")
+    void createUserByUsernameAndPassword(@Bind("username") String username, @Bind("password") String password);
+
+    @SqlQuery("SELECT id FROM users WHERE username = :username")
+    Long findUserByUsername(@Bind("username") String username);
+
+    @SqlQuery("SELECT id FROM users WHERE username = :username AND password = :password")
+    Long findUserByUsernameAndPassword(@Bind("username") String username, @Bind("password") String password);
+}
+</source>
+</li>
+
 </ol>
 
-== Ссылки ==
+== References ==
 * [https://mariadb.com/kb/en/mariadb/yum/]
 * [https://mariadb.com/kb/en/mariadb/installing-system-tables-mysql_install_db/]
 * [http://serverfault.com/questions/619083/completely-stuck-on-a-new-mariadb-server-initialization]
 * [https://www.drupal.org/files/issues/my.cnf__0.txt]
+* [http://stackoverflow.com/questions/18299663/mariadb-on-linux-access-sql-database]
+* [http://dropwizard.io/0.8.0-rc1/docs/manual/jdbi.html]
+* [https://mariadb.com/kb/en/mariadb/about-the-mariadb-java-client/]
