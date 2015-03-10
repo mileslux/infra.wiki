@@ -1,0 +1,77 @@
+<ol>
+<li>
+Create a file <code>/etc/yum.repos.d/mariadb.repo</code> and fill it with the following content:
+<source lang="text">
+[mariadb]
+name = MariaDB
+baseurl = http://yum.mariadb.org/10.0/centos6-amd64
+gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
+gpgcheck=1
+</source>
+</li>
+
+<li> 
+Install MariaDB.
+<source lang="bash">
+sudo yum install MariaDB-server MariaDB-client
+</source>
+</li>
+
+<li>
+Create the system tables in the 'mysql' database directory. 
+<source lang="bash">
+mysql_install_db --user=mysql --basedir=/usr/ --datadir=/var/lib/mysql/
+</source>
+</li>
+
+<li>
+Start MariaDB.
+<source lang="bash">
+sudo systemctl start mysql
+</source>
+
+Launch mysql shell for user 'root'. Default password is blank. 
+<source lang="bash">
+mysql -u root -p
+</source>
+
+Create a new database and check that it has been created.
+<source code="mysql">
+CREATE DATABASE infra;
+show databases;
+</source>
+
+Create a new user and grant it full privileges.
+<source code="mysql">
+CREATE USER 'infra'@'localhost' IDENTIFIED BY 'infrapassword';
+GRANT ALL ON infra.* TO 'infra'@'localhost';
+FLUSH PRIVILEGES;
+exit;
+</source>
+
+Launch mysql shell as the new user;
+<source lang="bash">
+mysql -u infra -p 
+</source>
+
+Create a new table.
+<source code="mysql">
+use infra;
+CREATE TABLE users ( 
+id bigint NOT NULL AUTO_INCREMENT, 
+username varchar(16) NOT NULL, 
+password varchar(16) NOT NULL, 
+PRIMARY KEY (id), 
+UNIQUE KEY username (username) 
+) AUTO_INCREMENT=1;
+exit;
+</source>
+</li>
+
+</ol>
+
+== Ссылки ==
+* [https://mariadb.com/kb/en/mariadb/yum/]
+* [https://mariadb.com/kb/en/mariadb/installing-system-tables-mysql_install_db/]
+* [http://serverfault.com/questions/619083/completely-stuck-on-a-new-mariadb-server-initialization]
+* [https://www.drupal.org/files/issues/my.cnf__0.txt]
