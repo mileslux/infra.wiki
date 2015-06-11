@@ -29,9 +29,16 @@ $ sudo usermod -a -G docker $USERNAME
 </li>
 
 <li>
-Pull the Centos image.
+Pull the Centos-only image.
 <source lang="bash">
 $ sudo docker pull centos
+</source>
+</li>
+
+<li>
+Create <code>Dockerfile</code> somewhere. Copy the contents of [https://github.com/lwieske/dockerfiles-java-8/blob/master/jre-8u40/Dockerfile] into the file. This file basically tells Docker to download and install java on the previously downloaded centos image. Build an image from the file. This image will be used as base image for containers to be deployed by Intellij Idea.
+<source lang="bash">
+$ sudo docker build -t centosjava8 ./Dockerfile
 </source>
 </li>
 
@@ -40,7 +47,7 @@ Install the Docker intergration plugin in Intellij Idea.
 </li>
 
 <li>
-Pay attention to
+Pay attention to the following
 <source lang="text">
 The <src> path must be inside the context of the build; you cannot
 ADD ../something /something, because the first step of a docker build is
