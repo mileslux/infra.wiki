@@ -1,0 +1,19 @@
+<ol>
+<li>
+Install docker.
+
+For Fedora 20:
+<source lang="bash">
+$ sudo yum -y install docker-io
+</source>
+
+For Fedora 21:
+<source lang="bash">
+$ sudo yum -y install docker
+</source>
+
+</li>
+</ol>
+
+== References ==
+* [https://docs.docker.com/installation/fedora/]
