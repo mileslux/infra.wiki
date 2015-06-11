@@ -47,7 +47,10 @@ Install the Docker intergration plugin in Intellij Idea.
 </li>
 
 <li>
-Go to Intellij Idea's Settings -> Clouds -> +Docker -> API URL <code>http://127.0.0.1:2375</code>. 2376 port&certificate folder for https.
+Go to Intellij Idea's Settings -> Clouds -> +Docker -> API URL 
+<source lang="text">http://127.0.0.1:2375</source>
+
+2376 port&certificate folder for https.
 </li>
 
 <li>
