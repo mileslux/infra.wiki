@@ -36,7 +36,7 @@ $ sudo docker pull centos
 </li>
 
 <li>
-Create <code>Dockerfile</code> somewhere. Copy the contents of [https://github.com/lwieske/dockerfiles-java-8/blob/master/jre-8u40/Dockerfile] into the file. This file basically tells Docker to download and install java on the previously downloaded centos image. Build an image from the file. This image will be used as base image for containers to be deployed by Intellij Idea.
+Create <code>Dockerfile</code> somewhere. Copy the contents of [https://github.com/lwieske/dockerfiles-java-8/blob/master/jre-8u40/Dockerfile] into the file. This file basically tells Docker to download and install java on the previously pulled Centos image. Build an image (tagged as centosjava8) from the file. This image will be used as base image for containers to be deployed by Intellij Idea.
 <source lang="bash">
 $ sudo docker build -t centosjava8 ./Dockerfile
 </source>
@@ -44,6 +44,14 @@ $ sudo docker build -t centosjava8 ./Dockerfile
 
 <li>
 Install the Docker intergration plugin in Intellij Idea.
+</li>
+
+<li>
+Go to Intellij Idea's Settings -> Clouds -> +Docker -> API URL <code>http://127.0.0.1:2375</code>. 2376 port&certificate folder for https.
+</li>
+
+<li>
+Dockerfile
 </li>
 
 <li>
@@ -60,5 +68,6 @@ to send the context directory (and subdirectories) to the docker daemon.
 == References ==
 * [https://docs.docker.com/installation/fedora/]
 * [http://docs.docker.com/reference/builder/#add]
+* [http://blog.jetbrains.com/idea/2015/03/docker-support-in-intellij-idea-14-1/]
 * [http://stackoverflow.com/questions/20813486/exploring-docker-containers-file-system]
 * [http://stackoverflow.com/questions/17157721/getting-a-docker-containers-ip-address-from-the-host]
