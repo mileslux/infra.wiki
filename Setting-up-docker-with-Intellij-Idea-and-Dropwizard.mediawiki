@@ -14,7 +14,44 @@ $ sudo yum -y install docker
 </source>
 
 </li>
+
+<li>
+Grant rights to users to use Docker
+<source lang="bash">
+$ sudo groupadd docker
+$ sudo chown root:docker /var/run/docker.sock
+$ sudo usermod -a -G docker $USERNAME
+</source>
+</li>
+
+<li>
+
+</li>
+
+<li>
+Pull the Centos image.
+<source lang="bash">
+$ sudo docker pull centos
+</source>
+</li>
+
+<li>
+Install the Docker intergration plugin in Intellij Idea.
+</li>
+
+<li>
+Pay attention to
+<source lang="text">
+The <src> path must be inside the context of the build; you cannot
+ADD ../something /something, because the first step of a docker build is
+to send the context directory (and subdirectories) to the docker daemon.
+</source>
+</li>
+
 </ol>
 
 == References ==
 * [https://docs.docker.com/installation/fedora/]
+* [http://docs.docker.com/reference/builder/#add]
+* [http://stackoverflow.com/questions/20813486/exploring-docker-containers-file-system]
+* [http://stackoverflow.com/questions/17157721/getting-a-docker-containers-ip-address-from-the-host]
