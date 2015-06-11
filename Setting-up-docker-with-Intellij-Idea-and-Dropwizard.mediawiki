@@ -43,11 +43,11 @@ $ sudo docker build -t centosjava8 ./Dockerfile
 </li>
 
 <li>
-Install the Docker intergration plugin in Intellij Idea.
+Install Docker intergration plugin in Intellij Idea.
 </li>
 
 <li>
-Go to Intellij Idea's Settings -> Clouds -> +Docker -> API URL 
+Intellij Idea's Settings -> Clouds -> +Docker -> API URL 
 <source lang="text">http://127.0.0.1:2375</source>
 
 2376 port&certificate folder for https.
@@ -66,6 +66,16 @@ to send the context directory (and subdirectories) to the docker daemon.
 </source>
 </li>
 
+<li>
+Edit configurations -> +Docker Deployment
+Debug port 19000.
+suspend=y
+</li>
+
+<li>
+firewall port 19000
+</li>
+
 </ol>
 
 == References ==
@@ -74,3 +84,4 @@ to send the context directory (and subdirectories) to the docker daemon.
 * [http://blog.jetbrains.com/idea/2015/03/docker-support-in-intellij-idea-14-1/]
 * [http://stackoverflow.com/questions/20813486/exploring-docker-containers-file-system]
 * [http://stackoverflow.com/questions/17157721/getting-a-docker-containers-ip-address-from-the-host]
+* [http://blog.javachap.com/index.php/debugging-in-java/]
