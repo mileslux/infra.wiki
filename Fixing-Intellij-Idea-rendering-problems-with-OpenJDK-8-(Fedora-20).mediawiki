@@ -1,4 +1,4 @@
-The Intellij Idea's windows become empty and grey stopping responding to any user actions.
+Intellij Idea's windows become empty and grey stopping responding to any user actions.
 
 To solve the problem disable pmoffscreen flag in <code>$IDEA_HOME/bin/idea64.vmoptions</code>
 
