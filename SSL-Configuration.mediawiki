@@ -3,7 +3,7 @@
 <ol>
 <li>
 Сначала создаем сертификат для проекта myprojectname.
-: <code>keytool -keystore keystore -genkey -alias myprojectname -keyalg RSA</code>
+: <code>$ keytool -keystore keystore -genkey -alias myprojectname -keyalg RSA</code>
 : Перед созданием сертификата keytool сначала создаст хранилище сертификатов keystore, в которое поместит новый сертификат.
 : '''У keystore и у сертификата при создании должны быть указаны одинаковые пароли.'''
 : В противном случае java при старте dropwizard-проекта будет кидать <code>java.security.UnrecoverableKeyException: Cannot recover key</code>
@@ -11,13 +11,13 @@
 
 <li>
 Новый сертификат экспортируется в файл myprojectname.crt
-: <code>keytool -keystore keystore -export -alias myprojectname -file myprojectname.crt</code>
+: <code>$ keytool -keystore keystore -export -alias myprojectname -file myprojectname.crt</code>
 </li>
 
 <li>
 Затем myprojectname.crt добавляется в хранилище доверенных сертификатов cacerts. Можно либо добавить в java-овское хранилище, как делают во многих примерах, (оно у меня лежит тут <code>/lib/jvm/java-1.8.0/jre/lib/security</code>), либо создать новое. Новое создается этой же командой.
 
-: <code>keytool -keystore cacerts -import -alias myprojectname -file myprojectname.crt -trustcacerts</code>
+: <code>$ keytool -keystore cacerts -import -alias myprojectname -file myprojectname.crt -trustcacerts</code>
 </li>
 
 <li>
