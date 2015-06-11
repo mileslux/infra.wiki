@@ -1,6 +1,6 @@
 Disable pmoffscreen flag in <code>$IDEA_HOME/bin/idea64.vmoptions</code>
 
-<source lang="text">
+<source lang="txt">
 -Dsun.java2d.pmoffscreen=false
 </source>
 
