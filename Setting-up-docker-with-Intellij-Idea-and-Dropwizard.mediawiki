@@ -76,6 +76,14 @@ suspend=y
 firewall port 19000
 </li>
 
+<li>
+docker -dD -H tcp://127.0.0.1:2375 -H unix:///var/run/docker.sock
+</li>
+
+<li>
+ curl -i -H "Accept: application/json" -H "Content-Type: application/json" -X GET http://172.17.0.17:8100/test
+</li>
+
 </ol>
 
 == References ==
